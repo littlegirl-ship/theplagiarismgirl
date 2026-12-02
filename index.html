@@ -1,0 +1,979 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Genuine Turnitin, Drillbit and iThenticate reports, plagiarism and AI reduction, and academic writing for every subject.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23C25A80'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='white' font-family='Georgia,serif'%3EP%3C/text%3E%3C/svg%3E">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>The Plagiarism Girl</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a simple cover with a 3D "scanner passing through a stack of pages" scene; three inner pages that flip in like paper */
+:root{
+  --bg:#FFFBFC;
+  --tint:#FBEFF3;
+  --surface:#FFFFFF;
+  --ink:#2A1D27;
+  --muted:#76657A;
+  --line:#EEDFE5;
+  --rose:#C25A80;
+  --rose-deep:#9E3F63;
+  --rose-soft:#F7DCE6;
+  --mark:#F6D7E2;
+  --sage:#4E8C74;
+  --sage-soft:#DDEFE7;
+  --band:#2A1D27;
+  --band-fg:#FBEFF3;
+  --on-rose:#FFFFFF;
+  --f-display:"DM Serif Display", Georgia, "Times New Roman", serif;
+  --f-body:"Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --r:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#181116; --tint:#21171E; --surface:#241A22; --ink:#F6EDF1; --muted:#BBA8B6; --line:#3A2C36;
+    --rose:#E596B2; --rose-deep:#F0B3C8; --rose-soft:#4A2636; --mark:#5A2E41;
+    --sage:#86C9AE; --sage-soft:#1F3A30; --band:#0F0A0E; --band-fg:#F6EDF1; --on-rose:#2A1D27; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#181116; --tint:#21171E; --surface:#241A22; --ink:#F6EDF1; --muted:#BBA8B6; --line:#3A2C36;
+  --rose:#E596B2; --rose-deep:#F0B3C8; --rose-soft:#4A2636; --mark:#5A2E41;
+  --sage:#86C9AE; --sage-soft:#1F3A30; --band:#0F0A0E; --band-fg:#F6EDF1; --on-rose:#2A1D27; color-scheme:dark;
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.4vw,3.1rem)}
+h3{font-size:1.4rem}
+h1 em,h2 em{font-style:italic;color:var(--rose)}
+p{margin:0}
+.eyebrow{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);font-weight:700}
+.lede{color:var(--muted);max-width:60ch;font-size:1.05rem}
+section{padding-block:clamp(56px,7vw,92px)}
+.tinted{background:var(--tint)}
+.sec-head{display:grid;gap:12px;margin-bottom:40px}
+.center{text-align:center;justify-items:center}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 .95rem var(--f-body);padding:13px 22px;border-radius:999px;border:1.5px solid transparent;cursor:pointer;text-decoration:none;transition:transform .15s ease, background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--rose);color:var(--on-rose);box-shadow:0 10px 24px -12px var(--rose)}
+.btn-primary:hover{background:var(--rose-deep)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:var(--surface)}
+.btn-ghost:hover{border-color:var(--rose)}
+.btn[disabled]{opacity:.6;cursor:wait;transform:none}
+
+/* ===== routing ===== */
+#app[data-route="home"] .site, #app[data-route="home"] footer, #app[data-route="home"] .fab{display:none}
+.page.enter{animation:flipIn .75s cubic-bezier(.2,.8,.2,1) both;transform-origin:left center}
+@keyframes flipIn{from{transform:perspective(1800px) rotateY(-16deg) translateX(30px);opacity:0}to{transform:none;opacity:1}}
+
+/* header (inner pages) */
+.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-display);font-size:1.25rem;white-space:nowrap}
+.brand i{font-style:italic;color:var(--rose)}
+.logo{width:34px;height:34px;border-radius:50%;background:var(--rose);display:grid;place-items:center;color:var(--on-rose);font-family:var(--f-display);font-size:1rem;flex:0 0 34px}
+.tabs{display:flex;gap:4px;background:var(--tint);padding:4px;border-radius:999px}
+.tabs a{text-decoration:none;font-size:.88rem;font-weight:600;color:var(--muted);padding:8px 16px;border-radius:999px;white-space:nowrap}
+.tabs a[aria-current="page"]{background:var(--surface);color:var(--rose);box-shadow:0 2px 8px -4px rgba(120,40,80,.35)}
+@media (max-width:760px){
+  .nav{flex-wrap:wrap}
+  .tabs{order:3;width:100%;justify-content:space-between}
+  .tabs a{flex:1;text-align:center;padding:8px 6px}
+}
+
+/* ===== cover ===== */
+.cover{min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:grid;align-items:center;background:radial-gradient(900px 520px at 78% 40%,var(--tint),transparent 70%);overflow:hidden}
+.cover-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-block:40px}
+.cover-grid > *{min-width:0}
+.cover .logo{width:52px;height:52px;flex-basis:52px;font-size:1.5rem}
+.cover h1{font-size:clamp(3rem,7.4vw,5.8rem);margin-block:22px 18px;line-height:1}
+.cover h1 span{display:block}
+.cover p.tag{font-size:1.15rem;color:var(--muted);max-width:36ch}
+.enter-btn{margin-top:34px;font-size:1.05rem;padding:16px 30px}
+.enter-btn .arr{display:inline-block;transition:transform .2s}
+.enter-btn:hover .arr{transform:translateX(5px)}
+.cover-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:.9rem}
+.cover-links a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.cover-links a:hover{color:var(--rose);border-color:var(--rose)}
+@media (max-width:860px){.cover-grid{grid-template-columns:1fr;gap:10px;text-align:center;justify-items:center}.cover p.tag{margin:0 auto}.cover-links{justify-content:center}}
+
+/* 3D scanner scene */
+.scene{width:min(460px,100%);aspect-ratio:1;max-width:100%;perspective:1300px;position:relative;margin:0 auto;touch-action:pan-y}
+.floater{position:absolute;inset:0;transform-style:preserve-3d;animation:floatY 7s ease-in-out infinite}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.stack{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,56deg)) rotateZ(var(--rz,-34deg));transition:transform .5s ease-out}
+.sheet{position:absolute;left:20%;top:14%;width:60%;height:72%;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 30px -18px rgba(90,30,60,.45);transform:translateZ(calc(var(--i) * 30px));padding:9% 8%;display:grid;gap:7%;align-content:start}
+.sheet i{display:block;height:7px;border-radius:4px;background:var(--line)}
+.sheet i.h{background:var(--rose-soft);animation:clean 6s ease-in-out infinite;animation-delay:calc(var(--i) * .55s)}
+@keyframes clean{0%,25%{background:var(--rose)}45%,85%{background:var(--sage)}100%{background:var(--rose)}}
+.scanner{position:absolute;left:12%;top:6%;width:76%;height:88%;border-radius:16px;border:2px solid var(--rose);background:linear-gradient(135deg,color-mix(in srgb,var(--rose) 26%,transparent),transparent 70%);box-shadow:0 0 40px -4px var(--rose);animation:scan 6s ease-in-out infinite}
+@keyframes scan{0%{transform:translateZ(-20px);opacity:0}10%{opacity:1}50%{transform:translateZ(170px);opacity:1}60%{opacity:0}100%{transform:translateZ(-20px);opacity:0}}
+.chip3d{position:absolute;right:2%;top:8%;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 20px 40px -20px rgba(90,30,60,.5);display:grid;gap:2px;z-index:2;text-align:left;animation:floatY 7s ease-in-out infinite;animation-delay:-2s}
+.chip3d small{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.chip3d b{font-family:var(--f-display);font-weight:400;font-size:2.1rem;line-height:1;font-variant-numeric:tabular-nums;color:var(--rose);transition:color .4s}
+.chip3d b.ok{color:var(--sage)}
+.chip3d.ai{right:auto;left:0;top:auto;bottom:10%}
+.chip3d.ai b{font-size:1.3rem;color:var(--sage)}
+
+/* ===== services page ===== */
+.page-hero{padding-block:clamp(40px,6vw,72px) 32px}
+.page-hero h1{font-size:clamp(2.4rem,5.4vw,4rem);margin-block:12px 16px}
+.svc-list{display:grid;gap:20px}
+.svc{display:grid;grid-template-columns:220px 1fr 1fr;gap:32px;padding:30px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);align-items:start;transform-style:preserve-3d;transition:transform .25s ease-out, box-shadow .25s}
+.svc:hover{box-shadow:0 24px 50px -30px rgba(120,40,80,.45)}
+.svc > *{min-width:0}
+.svc .label{display:grid;gap:10px}
+.svc .num{font-family:var(--f-display);font-style:italic;font-size:3rem;line-height:1;color:var(--rose)}
+.svc p{color:var(--muted)}
+.svc ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.svc li{display:flex;gap:12px;font-size:.96rem}
+.svc li::before{content:"✓";color:var(--rose);font-weight:700}
+@media (max-width:900px){.svc{grid-template-columns:1fr;gap:14px}}
+
+.band{background:var(--band);color:var(--band-fg)}
+.band .lede{color:color-mix(in srgb,var(--band-fg) 72%,transparent)}
+.band-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.band-grid > *{min-width:0}
+@media (max-width:900px){.band-grid{grid-template-columns:1fr}}
+/* rotating 3D prism of tools */
+.prism-stage{perspective:1000px;height:220px;display:grid;place-items:center}
+.prism{width:240px;height:150px;position:relative;transform-style:preserve-3d;animation:spin 14s linear infinite}
+@keyframes spin{from{transform:rotateX(-10deg) rotateY(0)}to{transform:rotateX(-10deg) rotateY(-360deg)}}
+.face{position:absolute;inset:0;border-radius:14px;display:grid;align-content:center;gap:6px;padding:20px;background:color-mix(in srgb,var(--rose) 18%,var(--band));border:1px solid color-mix(in srgb,var(--rose) 50%,transparent);backface-visibility:hidden}
+.face small{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);font-weight:700}
+.face b{font-family:var(--f-display);font-weight:400;font-size:1.9rem;color:var(--band-fg)}
+.face:nth-child(1){transform:rotateY(0) translateZ(120px)}
+.face:nth-child(2){transform:rotateY(90deg) translateZ(120px)}
+.face:nth-child(3){transform:rotateY(180deg) translateZ(120px)}
+.face:nth-child(4){transform:rotateY(270deg) translateZ(120px)}
+.tool-list{display:grid;gap:14px;margin-top:26px}
+.tool-list div{display:grid;grid-template-columns:120px 1fr;gap:14px;padding-bottom:14px;border-bottom:1px solid color-mix(in srgb,var(--band-fg) 14%,transparent)}
+.tool-list b{font-family:var(--f-display);font-weight:400;font-size:1.2rem}
+.tool-list span{font-size:.92rem;color:color-mix(in srgb,var(--band-fg) 70%,transparent)}
+@media (max-width:480px){.tool-list div{grid-template-columns:1fr;gap:2px}}
+.notice{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:24px;border-radius:var(--r);background:color-mix(in srgb,var(--rose) 14%,transparent);border:1px solid color-mix(in srgb,var(--rose) 45%,transparent)}
+.notice > div{display:grid;gap:6px;min-width:0}
+.notice b{font-family:var(--f-display);font-weight:400;font-size:1.25rem}
+.notice span{font-size:.92rem;color:color-mix(in srgb,var(--band-fg) 78%,transparent)}
+@media (max-width:860px){.notice{grid-template-columns:1fr}}
+
+.subj-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.subj-wrap > *{min-width:0}
+.subjects{display:flex;flex-wrap:wrap;gap:10px}
+.subjects span{padding:9px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.92rem}
+.levels{display:grid;margin-top:24px}
+.level{display:flex;justify-content:space-between;gap:12px;padding-block:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.level b{font-weight:600}
+.level span{color:var(--muted);font-size:.92rem}
+@media (max-width:900px){.subj-wrap{grid-template-columns:1fr}}
+
+.next{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:28px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line)}
+.next small{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.next b{font-family:var(--f-display);font-weight:400;font-size:1.6rem}
+
+/* ===== submit page ===== */
+.order{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+.order > .col{display:grid;gap:20px;min-width:0}
+.ocard{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;display:grid;gap:16px;align-content:start;min-width:0}
+.ocard .hd{display:flex;align-items:center;gap:12px}
+.ocard .step{width:38px;height:38px;border-radius:50%;background:var(--rose-soft);color:var(--rose-deep);display:grid;place-items:center;font-family:var(--f-display);font-size:1.2rem;flex:0 0 38px}
+@media (max-width:980px){.order{grid-template-columns:1fr}}
+label{display:block;font-size:.84rem;font-weight:600}
+label > input, label > select, label > textarea{display:block;margin-top:6px}
+label .req{color:var(--rose)}
+input,select,textarea{font:inherit;font-weight:400;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-width:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 3px var(--rose-soft)}
+textarea{min-height:96px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row2 > *{min-width:0}
+@media (max-width:520px){.row2{grid-template-columns:1fr}}
+.group{display:grid;gap:14px;padding:18px;border-radius:16px;background:var(--tint)}
+.group-title{font-family:var(--f-display);font-size:1.15rem}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;align-items:center;gap:8px;font-weight:500;font-size:.85rem;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);cursor:pointer}
+.checks input{width:auto;margin:0;accent-color:var(--rose)}
+.fieldset{display:grid;gap:8px}
+.fieldset > span{font-size:.84rem;font-weight:600}
+.warn{font-size:.84rem;color:var(--rose-deep);background:var(--rose-soft);border-radius:10px;padding:10px 12px}
+.clear{display:grid;gap:8px;padding:16px;border-radius:14px;border:1px dashed var(--sage);background:var(--sage-soft);font-size:.88rem}
+.clear b{color:var(--sage)}
+.clear ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:20px 16px;text-align:center;display:grid;gap:4px;cursor:pointer;background:var(--bg);transition:border-color .15s, background .15s;font-weight:400}
+.drop:hover,.drop.over{border-color:var(--rose);background:var(--tint)}
+.drop b{font-weight:600}
+.drop small{color:var(--muted)}
+.drop input{display:none}
+.file-list{display:grid;gap:6px;font-size:.86rem}
+.file-list div{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;background:var(--tint);border-radius:10px}
+.file-list span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.file-list em{font-style:normal;color:var(--muted);flex:0 0 auto}
+.pay{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center}
+.pay > *{min-width:0}
+.qr{aspect-ratio:1;width:100%;max-width:100%;border-radius:16px;border:2px dashed var(--rose);background:var(--tint);display:grid;place-items:center;text-align:center;padding:12px;color:var(--rose-deep);font-weight:600;font-size:.85rem}
+.upi{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;flex-wrap:wrap}
+.upi small{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+@media (max-width:420px){.pay{grid-template-columns:1fr}.qr{max-width:200px;margin:0 auto}}
+.note{font-size:.86rem;color:var(--muted)}
+.status{font-size:.9rem;font-weight:600}
+.status.ok{color:var(--sage)}
+.status.err{color:var(--rose-deep)}
+.summary{font-size:.84rem;background:var(--tint);border-radius:12px;padding:12px 14px;white-space:pre-wrap;color:var(--ink);max-height:220px;overflow:auto;overflow-wrap:anywhere}
+.confirm{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:.86rem}
+.confirm input{width:auto;margin-top:4px;accent-color:var(--rose)}
+.success{display:grid;gap:10px;padding:20px;border-radius:16px;background:var(--sage-soft);text-align:center}
+.success b{font-family:var(--f-display);font-weight:400;font-size:2.2rem;color:var(--sage)}
+.track{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.track > *{min-width:0}
+@media (max-width:700px){.track{grid-template-columns:1fr}}
+.track-out{display:grid;gap:8px;font-size:.92rem}
+.track-out a{color:var(--rose);font-weight:600}
+
+/* ===== info page ===== */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--line)}
+.tl{padding:28px 22px 0 0;display:grid;gap:8px;position:relative;align-content:start}
+.tl::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 5px var(--tint)}
+.tl small{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);font-weight:700}
+.tl p{color:var(--muted);font-size:.94rem}
+@media (max-width:860px){.timeline{grid-template-columns:1fr 1fr;row-gap:32px}}
+@media (max-width:480px){.timeline{grid-template-columns:1fr}}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:520px}
+th,td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--line)}
+th{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;background:var(--tint)}
+tr:last-child td{border-bottom:none}
+td.price{color:var(--rose);font-weight:600}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.why div{background:var(--surface);border-radius:var(--r);padding:26px;display:grid;gap:8px;border:1px solid var(--line);align-content:start;transition:transform .25s ease-out}
+.why p{color:var(--muted);font-size:.94rem}
+@media (max-width:860px){.why{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.why{grid-template-columns:1fr}}
+.policy{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.policy div{display:grid;gap:8px;border-left:2px solid var(--rose);padding-left:18px;align-content:start}
+.policy p{color:var(--muted);font-size:.94rem}
+@media (max-width:860px){.policy{grid-template-columns:1fr}}
+.faq-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:48px;align-items:start}
+.faq-grid > *{min-width:0}
+.faq{display:grid;gap:10px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--rose);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px;max-width:68ch}
+@media (max-width:900px){.faq-grid{grid-template-columns:1fr;gap:24px}}
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.c-card{padding:24px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);display:grid;gap:4px}
+.c-card small{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.c-card b{font-family:var(--f-display);font-weight:400;font-size:1.35rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:760px){.contact{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding-block:36px;font-size:.85rem;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot p{max-width:68ch}
+.fab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--rose);color:var(--on-rose);border-radius:999px;padding:13px 20px;font-weight:700;text-decoration:none;box-shadow:0 12px 30px -12px rgba(0,0,0,.45);font-size:.9rem}
+#app[data-route="submit"] .fab{display:none}
+</style>
+
+<div id="app" data-route="home">
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#"><span class="logo">P</span>The Plagiarism <i>Girl</i></a>
+    <nav class="tabs" aria-label="Pages">
+      <a href="#services" data-tab="services">Services</a>
+      <a href="#submit" data-tab="submit">Submit file</a>
+      <a href="#info" data-tab="info">Pricing &amp; info</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= PAGE 0: COVER ================= -->
+<main class="page cover" data-page="home">
+  <div class="wrap cover-grid">
+    <div>
+      <span class="logo" aria-hidden="true">P</span>
+      <h1><span>The Plagiarism</span><span><em>Girl</em></span></h1>
+      <p class="tag">Plagiarism &amp; AI reports, score reduction and academic writing for every subject.</p>
+      <a class="btn btn-primary enter-btn" href="#services">Enter <span class="arr">→</span></a>
+      <div class="cover-links">
+        <a href="#services">Services</a><a href="#submit">Submit file</a><a href="#info">Pricing &amp; info</a>
+        <a href="https://www.instagram.com/theplagiarism.girl" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://wa.me/918766395592" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="scene" id="scene" aria-hidden="true">
+      <div class="floater">
+        <div class="stack" id="stack">
+          <div class="sheet" style="--i:0"><i style="width:80%"></i><i class="h" style="width:95%"></i><i style="width:70%"></i><i style="width:88%"></i><i class="h" style="width:60%"></i><i style="width:76%"></i></div>
+          <div class="sheet" style="--i:1"><i style="width:90%"></i><i style="width:64%"></i><i class="h" style="width:84%"></i><i style="width:72%"></i><i style="width:92%"></i><i class="h" style="width:50%"></i></div>
+          <div class="sheet" style="--i:2"><i class="h" style="width:72%"></i><i style="width:88%"></i><i style="width:60%"></i><i class="h" style="width:94%"></i><i style="width:70%"></i><i style="width:82%"></i></div>
+          <div class="sheet" style="--i:3"><i style="width:66%"></i><i class="h" style="width:90%"></i><i style="width:78%"></i><i style="width:86%"></i><i class="h" style="width:58%"></i><i style="width:74%"></i></div>
+          <div class="sheet" style="--i:4"><i style="width:40%;height:12px;background:var(--rose-soft)"></i><i style="width:92%"></i><i class="h" style="width:80%"></i><i style="width:68%"></i><i style="width:90%"></i><i class="h" style="width:62%"></i></div>
+          <div class="scanner"></div>
+        </div>
+      </div>
+      <div class="chip3d"><small>Similarity</small><b id="sim">38%</b></div>
+      <div class="chip3d ai"><small>AI detected</small><b>0%</b></div>
+    </div>
+  </div>
+</main>
+
+<!-- ================= PAGE 1: SERVICES ================= -->
+<main class="page" data-page="services" hidden>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">What we do</span>
+      <h1>Check it. Fix it. <em>Or let us write it.</em></h1>
+      <p class="lede">Take one service or combine all three. Every order comes with a report you can show your guide.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap svc-list">
+      <article class="svc tilt">
+        <div class="label"><span class="num">01</span><h3>Plagiarism &amp; AI reports</h3></div>
+        <p>Know your score before your university does. You get the full PDF report with highlighted matches and the source list.</p>
+        <ul><li>Turnitin similarity report</li><li>Turnitin AI writing report</li><li>Drillbit report</li><li>iThenticate for journals</li><li>Other AI detectors on request</li></ul>
+      </article>
+      <article class="svc tilt">
+        <div class="label"><span class="num">02</span><h3>Plagiarism &amp; AI reduction</h3></div>
+        <p>Each flagged sentence is rewritten by hand, keeping your meaning, data and citations exactly as they were.</p>
+        <ul><li>Similarity below your university's limit</li><li>Lower AI-detection percentage</li><li>Paraphrasing with proper referencing</li><li>Fresh report after rework</li><li>Chapter-wise or full document</li></ul>
+      </article>
+      <article class="svc tilt">
+        <div class="label"><span class="num">03</span><h3>Academic writing</h3></div>
+        <p>Original, well-referenced writing in any subject, any citation style, any level, following your university's guidelines.</p>
+        <ul><li>Assignments &amp; case studies</li><li>Articles &amp; blogs</li><li>Research &amp; review papers</li><li>Dissertations &amp; theses</li><li>Synopsis, proposals &amp; PPTs</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="band-grid">
+        <div>
+          <span class="eyebrow">Reports available</span>
+          <h2 style="margin-block:12px 14px">The checkers <em>your university uses</em></h2>
+          <p class="lede">Send the file, choose the tool, and get the PDF report back.</p>
+          <div class="tool-list">
+            <div><b>Turnitin</b><span>Similarity index with sources, plus the AI writing score.</span></div>
+            <div><b>Drillbit</b><span>Used by many Indian universities for theses and projects.</span></div>
+            <div><b>iThenticate</b><span>For research papers before journal or conference submission.</span></div>
+            <div><b>AI detectors</b><span>Scores from popular AI-content detectors on request.</span></div>
+          </div>
+        </div>
+        <div class="prism-stage" aria-hidden="true">
+          <div class="prism">
+            <div class="face"><small>Similarity + AI</small><b>Turnitin</b></div>
+            <div class="face"><small>Similarity</small><b>Drillbit</b></div>
+            <div class="face"><small>Journals</small><b>iThenticate</b></div>
+            <div class="face"><small>AI check</small><b>AI detectors</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="notice" role="note" aria-label="Important information about reports">
+        <div><b>Genuine reports</b><span>All Turnitin and Drillbit reports are genuine, generated from non-repository accounts. Your file is never saved to their database.</span></div>
+        <div><b>Over 30,000 words</b><span>Turnitin does not give an AI score for files above 30,000 words. For these files you get the similarity report only.</span></div>
+        <div><b>Your filters</b><span>Tell us which filters you need, such as excluding bibliography, quotes or small matches. We apply exactly what you ask for.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tinted">
+    <div class="wrap subj-wrap">
+      <div>
+        <span class="eyebrow">Subjects &amp; levels</span>
+        <h2 style="margin-block:12px 16px">Whatever you study, <em>we cover it</em></h2>
+        <p class="lede">Not on the list? Ask anyway.</p>
+        <div class="levels">
+          <div class="level"><b>Diploma &amp; UG</b><span>Assignments, projects, reports</span></div>
+          <div class="level"><b>PG &amp; MBA</b><span>Case studies, dissertations</span></div>
+          <div class="level"><b>PhD</b><span>Synopsis, thesis, chapters</span></div>
+          <div class="level"><b>Researchers</b><span>Journal papers, reviews</span></div>
+        </div>
+      </div>
+      <div class="subjects">
+        <span>Management &amp; MBA</span><span>Commerce &amp; Finance</span><span>Economics</span><span>Engineering</span><span>Computer Science &amp; IT</span><span>Nursing &amp; Medical</span><span>Pharmacy</span><span>Law</span><span>Psychology</span><span>Education</span><span>Sociology</span><span>Political Science</span><span>English &amp; Literature</span><span>History</span><span>Life Sciences</span><span>Biotechnology</span><span>Chemistry</span><span>Physics</span><span>Mathematics &amp; Statistics</span><span>Agriculture</span><span>Environmental Science</span><span>Hotel Management</span><span>Mass Communication</span><span>Architecture</span><span>Public Health</span><span>Social Work</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap next">
+      <div><small>Next page</small><b>Ready? Submit your file</b></div>
+      <a class="btn btn-primary" href="#submit">Submit file →</a>
+    </div>
+  </section>
+</main>
+
+<!-- ================= PAGE 2: SUBMIT ================= -->
+<main class="page" data-page="submit" hidden>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Submit your file</span>
+      <h1>Tell us what you need, <em>we'll take it from here</em></h1>
+      <p class="lede">Your files go straight to our secure folder. You get an Order ID by email, and your finished work comes back to the same email.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <form class="order" id="order-form" novalidate>
+        <div class="col">
+          <div class="ocard">
+            <div class="hd"><span class="step">1</span><h3>Your details</h3></div>
+            <label for="o-name">Name <span class="req">*</span><input id="o-name" placeholder="Your name" autocomplete="name"></label>
+            <div class="row2">
+              <label for="o-email">Email <span class="req">*</span><input id="o-email" type="email" placeholder="you@gmail.com" autocomplete="email"></label>
+              <label for="o-phone">WhatsApp no.<input id="o-phone" inputmode="tel" placeholder="+91 98XXX XXXXX" autocomplete="tel"></label>
+            </div>
+            <p class="note">Your finished files are sent to this email.</p>
+          </div>
+
+          <div class="ocard">
+            <div class="hd"><span class="step">2</span><h3>What do you need?</h3></div>
+            <label for="o-service">Service <span class="req">*</span>
+              <select id="o-service">
+                <optgroup label="Reports">
+                  <option data-kind="report">Turnitin report (similarity + AI)</option>
+                  <option data-kind="report">Turnitin similarity only</option>
+                  <option data-kind="report">Drillbit report</option>
+                  <option data-kind="report">iThenticate report</option>
+                  <option data-kind="report">AI detection report</option>
+                </optgroup>
+                <optgroup label="Reduction">
+                  <option data-kind="reduce">Plagiarism reduction</option>
+                  <option data-kind="reduce">AI reduction</option>
+                  <option data-kind="reduce">Plagiarism + AI reduction</option>
+                </optgroup>
+                <optgroup label="Writing">
+                  <option data-kind="writing">Assignment / case study</option>
+                  <option data-kind="writing">Article / blog</option>
+                  <option data-kind="writing">Research / review paper</option>
+                  <option data-kind="writing">Dissertation / thesis</option>
+                  <option data-kind="writing">Synopsis / proposal</option>
+                  <option data-kind="writing">PPT / presentation</option>
+                </optgroup>
+              </select>
+            </label>
+
+            <!-- report & reduction -->
+            <div class="group" id="g-report">
+              <div class="row2">
+                <label for="o-words">Word count<input id="o-words" inputmode="numeric" placeholder="e.g. 5000"></label>
+                <label for="o-pages">Total pages<input id="o-pages" inputmode="numeric" placeholder="e.g. 20"></label>
+              </div>
+              <p class="warn" id="ai-warn" hidden>Files above 30,000 words get the Turnitin similarity report only. Turnitin does not give an AI score for them.</p>
+              <label for="o-target" id="target-wrap" hidden>Required limit<input id="o-target" placeholder="e.g. similarity under 10%, AI under 5%"></label>
+              <div class="fieldset" role="group" aria-labelledby="filters-label">
+                <span id="filters-label">Report filters you need</span>
+                <div class="checks" id="filters">
+                  <label for="fl-bib"><input type="checkbox" id="fl-bib" value="Exclude bibliography">Exclude bibliography</label>
+                  <label for="fl-quotes"><input type="checkbox" id="fl-quotes" value="Exclude quotes">Exclude quotes</label>
+                  <label for="fl-small"><input type="checkbox" id="fl-small" value="Exclude small matches">Exclude small matches</label>
+                  <label for="fl-none"><input type="checkbox" id="fl-none" value="No filters">No filters</label>
+                </div>
+                <input id="o-filters" aria-label="Other filters" placeholder="Other filters, e.g. exclude matches under 10 words">
+              </div>
+            </div>
+
+            <!-- writing -->
+            <div class="group" id="g-writing" hidden>
+              <span class="group-title">Your writing requirements</span>
+              <div class="row2">
+                <label for="w-subject">Subject <span class="req">*</span><input id="w-subject" placeholder="e.g. Human Resource Management"></label>
+                <label for="w-level">Level
+                  <select id="w-level"><option>UG / Diploma</option><option>PG / MBA</option><option>PhD</option><option>Journal publication</option><option>Other</option></select>
+                </label>
+              </div>
+              <label for="w-title">Title / topic <span class="req">*</span><input id="w-title" placeholder="Exact title, or 'suggest a title for me'"></label>
+              <div class="row2">
+                <label for="w-words">Word limit<input id="w-words" inputmode="numeric" placeholder="e.g. 3000"></label>
+                <label for="w-pages">Page limit<input id="w-pages" inputmode="numeric" placeholder="e.g. 12"></label>
+              </div>
+              <div class="fieldset" role="group" aria-labelledby="w-report-label">
+                <span id="w-report-label">Report needed with your work</span>
+                <div class="checks" id="w-report">
+                  <label for="wr-t"><input type="radio" name="w-report" id="wr-t" value="Turnitin" checked>Turnitin</label>
+                  <label for="wr-d"><input type="radio" name="w-report" id="wr-d" value="Drillbit">Drillbit</label>
+                  <label for="wr-b"><input type="radio" name="w-report" id="wr-b" value="Turnitin + Drillbit">Both</label>
+                  <label for="wr-n"><input type="radio" name="w-report" id="wr-n" value="Not needed">Not needed</label>
+                </div>
+              </div>
+              <div class="row2">
+                <label for="w-cite">Citation style
+                  <select id="w-cite"><option>APA</option><option>Harvard</option><option>MLA</option><option>Chicago</option><option>IEEE</option><option>Vancouver</option><option>As per guidelines</option><option>Not sure</option></select>
+                </label>
+                <label for="w-data">Data needed
+                  <select id="w-data"><option>No data needed</option><option>Secondary data (published sources)</option><option>Primary data (survey / interviews)</option><option>Statistical analysis</option><option>I will provide the data</option></select>
+                </label>
+              </div>
+              <label for="w-tools">Software / tools for analysis<input id="w-tools" placeholder="e.g. SPSS, Excel, R, Python, NVivo (if any)"></label>
+              <label for="w-req">Exact requirements <span class="req">*</span><textarea id="w-req" placeholder="Chapters needed, structure, number of references, sample size, formatting (font, spacing), anything your guide asked for…"></textarea></label>
+              <div class="fieldset">
+                <span>Guidelines (formatting or writing)</span>
+                <label class="drop" id="g-drop" for="w-guide">
+                  <b>Upload your guidelines</b>
+                  <small>Photo, PDF or Word · rubric, format, sample</small>
+                  <input id="w-guide" type="file" multiple accept="image/*,.pdf,.doc,.docx">
+                </label>
+                <div class="file-list" id="guide-list"></div>
+              </div>
+              <div class="clear">
+                <b>Full transparency before you pay</b>
+                <ul>
+                  <li>We confirm the final price, delivery date and word count first.</li>
+                  <li>You pay only after you agree to the quote.</li>
+                  <li>You receive the document plus the report you chose above.</li>
+                  <li>Free revisions for changes within these requirements.</li>
+                </ul>
+              </div>
+            </div>
+
+            <label for="o-deadline">Submission deadline <span class="req">*</span><input id="o-deadline" type="date"></label>
+            <label for="o-notes">Anything else<textarea id="o-notes" placeholder="Anything else we should know"></textarea></label>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="ocard">
+            <div class="hd"><span class="step">3</span><h3>Your files</h3></div>
+            <div class="fieldset">
+              <span id="file-label">Your document <span class="req" id="file-req">*</span></span>
+              <label class="drop" id="drop" for="o-file">
+                <b>Tap to choose your file</b>
+                <small>or drag it here · Word, PDF, PPT · up to 25 MB</small>
+                <input id="o-file" type="file" multiple accept=".doc,.docx,.pdf,.ppt,.pptx,.txt,.xls,.xlsx,.csv">
+              </label>
+              <div class="file-list" id="file-list"></div>
+            </div>
+            <div class="clear">
+              <b>How payment works</b>
+              <ul>
+                <li>Submit your order first. You get an Order ID.</li>
+                <li>Then message us on WhatsApp at <strong>+91 87663 95592</strong> with your Order ID.</li>
+                <li>We confirm the price and share payment details there.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ocard">
+            <div class="hd"><span class="step">4</span><h3>Review &amp; submit</h3></div>
+            <div class="summary" id="summary">Your order summary appears here as you fill in the form.</div>
+            <label class="confirm" for="o-ok"><input type="checkbox" id="o-ok">I confirm these details are correct.</label>
+            <button class="btn btn-primary" type="submit" id="submit-btn">Submit order</button>
+            <button class="btn btn-ghost" type="button" id="wa-btn">Send on WhatsApp instead</button>
+            <p class="status" id="order-status" hidden></p>
+            <div class="success" id="success" hidden>
+              <span class="eyebrow">Order received</span>
+              <b id="success-id">PG-0000</b>
+              <p class="note">Save this Order ID. Now message us on WhatsApp to confirm the price and pay. Your finished work will arrive at your email.</p>
+              <a class="btn btn-primary" id="success-wa" href="https://wa.me/918766395592" target="_blank" rel="noopener">Message us on WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="tinted" id="track-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Track your order</span>
+        <h2>Where's <em>my file?</em></h2>
+        <p class="lede">Enter your Order ID and email. When your work is delivered, the download links show here too.</p>
+      </div>
+      <form class="ocard" id="track-form" novalidate>
+        <div class="track">
+          <label for="t-id">Order ID<input id="t-id" placeholder="PG-1001"></label>
+          <label for="t-email">Email<input id="t-email" type="email" placeholder="you@gmail.com"></label>
+          <button class="btn btn-primary" type="submit">Check status</button>
+        </div>
+        <div class="track-out" id="track-out" hidden></div>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap next">
+      <div><small>Next page</small><b>Pricing, delivery &amp; FAQ</b></div>
+      <a class="btn btn-primary" href="#info">Pricing &amp; info →</a>
+    </div>
+  </section>
+</main>
+
+<!-- ================= PAGE 3: INFO ================= -->
+<main class="page" data-page="info" hidden>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Pricing &amp; info</span>
+      <h1>Everything you need <em>to know</em></h1>
+      <p class="lede">How orders work, what they cost, how long they take and what we promise.</p>
+    </div>
+  </section>
+
+  <section class="tinted">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">How it works</span>
+        <h2>From your file to <em>a clean report</em></h2>
+      </div>
+      <div class="timeline">
+        <div class="tl"><small>Step 1</small><h3>You submit</h3><p>Fill the form and upload your file. You get an Order ID by email.</p></div>
+        <div class="tl"><small>Step 2</small><h3>WhatsApp us</h3><p>Message us on WhatsApp with your Order ID. We confirm the price and you pay there.</p></div>
+        <div class="tl"><small>Step 3</small><h3>We work</h3><p>Report generated, content rewritten, or written fresh by subject experts.</p></div>
+        <div class="tl"><small>Step 4</small><h3>You receive</h3><p>Download links arrive by email. Free revisions if your guide asks for changes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Pricing &amp; delivery</span>
+        <h2>What it costs, <em>how long it takes</em></h2>
+        <p class="lede">Final prices are being set. Submit your file for an exact quote.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Service</th><th>Usual delivery</th><th>Price</th></tr></thead>
+          <tbody>
+            <tr><td>Turnitin / Drillbit / iThenticate report</td><td>Within a few hours</td><td class="price">Coming soon</td></tr>
+            <tr><td>AI detection report</td><td>Within a few hours</td><td class="price">Coming soon</td></tr>
+            <tr><td>Plagiarism or AI reduction</td><td>1–3 days, by length</td><td class="price">Coming soon</td></tr>
+            <tr><td>Assignment / article</td><td>1–3 days</td><td class="price">Coming soon</td></tr>
+            <tr><td>Research paper</td><td>5–10 days</td><td class="price">Coming soon</td></tr>
+            <tr><td>Dissertation / thesis</td><td>Chapter-wise schedule</td><td class="price">Coming soon</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="tinted">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow">Why students choose us</span>
+        <h2>Small team, <em>careful work</em></h2>
+      </div>
+      <div class="why">
+        <div class="tilt"><h3>Genuine, no repository</h3><p>Real Turnitin and Drillbit reports from non-repository accounts. Your file is never stored.</p></div>
+        <div class="tilt"><h3>Human rewriting</h3><p>No spinner tools. Every sentence is reworked by hand so it reads naturally.</p></div>
+        <div class="tilt"><h3>Quick turnaround</h3><p>Most reports go out within hours. Urgent deadlines can be arranged.</p></div>
+        <div class="tilt"><h3>Confidential</h3><p>Your files and details are never shared or reused for anyone else.</p></div>
+        <div class="tilt"><h3>Any citation style</h3><p>APA, MLA, Harvard, Chicago, IEEE, Vancouver and more.</p></div>
+        <div class="tilt"><h3>Free revisions</h3><p>If your guide asks for changes, we update the work at no extra cost.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Our promises</span>
+        <h2>Clear policies, <em>no surprises</em></h2>
+      </div>
+      <div class="policy">
+        <div><h3>Revisions</h3><p>Free revisions on writing and reduction work for changes within the original requirements.</p></div>
+        <div><h3>Refunds</h3><p>If we can't deliver what we confirmed, you get your money back. Full terms will be listed here.</p></div>
+        <div><h3>Privacy</h3><p>Your name, university and files stay private. We delete files after delivery on request.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tinted">
+    <div class="wrap faq-grid">
+      <div class="sec-head" style="margin:0">
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions <em>students ask</em></h2>
+        <p class="lede">Still unsure? Message us on WhatsApp.</p>
+      </div>
+      <div class="faq">
+        <details><summary>Are your reports genuine?</summary><p>Yes. All Turnitin and Drillbit reports are genuine and generated from non-repository accounts.</p></details>
+        <details><summary>Will my document be saved in Turnitin's database?</summary><p>No. Your file won't match against itself when you submit it at your university later.</p></details>
+        <details><summary>Why is there no AI score in my Turnitin report?</summary><p>Turnitin does not give an AI score for files above 30,000 words. For these files you get the similarity report only.</p></details>
+        <details><summary>Can I choose report filters?</summary><p>Yes. Tell us the filters you need when you order, such as excluding bibliography, quotes or small matches.</p></details>
+        <details><summary>How will I receive my files?</summary><p>Download links are emailed to you as soon as your work is ready. You can also check on the Submit file page with your Order ID.</p></details>
+        <details><summary>Can I send my university guidelines?</summary><p>Yes. For writing orders, upload your formatting or writing guidelines as a photo, PDF or Word file in the order form.</p></details>
+        <details><summary>How long does a report take?</summary><p>Most Turnitin, Drillbit and iThenticate reports are delivered within a few hours.</p></details>
+        <details><summary>How do I pay?</summary><p>After you submit your order, message us on WhatsApp at +91 87663 95592 with your Order ID. We confirm the price and share payment details there.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow">Contact</span>
+        <h2>Say <em>hello</em></h2>
+      </div>
+      <div class="contact">
+        <a class="c-card" href="https://wa.me/918766395592" target="_blank" rel="noopener" style="text-decoration:none"><small>WhatsApp</small><b>+91 87663 95592</b></a>
+        <div class="c-card"><small>Email</small><b>hello@yourdomain.com</b></div>
+        <a class="c-card" href="https://www.instagram.com/theplagiarism.girl" target="_blank" rel="noopener" style="text-decoration:none"><small>Instagram</small><b>@theplagiarism.girl</b></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b style="color:var(--ink);font-family:var(--f-display);font-weight:400;font-size:1.2rem">The Plagiarism <i style="color:var(--rose)">Girl</i></b><br>Reports · Reduction · Academic writing</div>
+    <p>Turnitin, iThenticate and Drillbit are trademarks of their respective owners. The Plagiarism Girl is an independent service and is not affiliated with them.</p>
+  </div>
+</footer>
+
+<a class="fab" href="#submit">Submit file</a>
+</div>
+
+<script>
+/* ======== Fill these in later ======== */
+var UPLOAD_URL = "https://script.google.com/macros/s/AKfycbyAQKZK47wr02-zl9aolRFj8_EzSh8olWcHOqe74WZ6r4R22kwHJRN4ckTu8NkCzt9vBA/exec";
+var WHATSAPP_NUMBER = "918766395592";
+var MAX_MB = 25;
+/* ===================================== */
+
+var $ = function(id){ return document.getElementById(id); };
+var app = $('app');
+
+/* ---------- pages ---------- */
+var ROUTES = ['services','submit','info'];
+function route(){
+  var h = location.hash.slice(1);
+  var name = ROUTES.indexOf(h) > -1 ? h : 'home';
+  if (app.dataset.route === name && !document.querySelector('.page[data-page="'+name+'"]').hidden) return;
+  app.dataset.route = name;
+  document.querySelectorAll('.page').forEach(function(p){
+    var on = p.dataset.page === name;
+    p.hidden = !on;
+    p.classList.remove('enter');
+    if (on && name !== 'home'){ void p.offsetWidth; p.classList.add('enter'); }
+  });
+  document.querySelectorAll('.tabs a').forEach(function(a){
+    if (a.dataset.tab === name) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+  });
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+route();
+
+/* ---------- 3D: cover scene follows the pointer ---------- */
+var scene = $('scene'), stack = $('stack');
+function tiltScene(x, y){ stack.style.setProperty('--rx', (56 - y*14)+'deg'); stack.style.setProperty('--rz', (-34 + x*22)+'deg'); }
+document.querySelector('.cover').addEventListener('pointermove', function(e){
+  var r = scene.getBoundingClientRect();
+  tiltScene(Math.max(-1,Math.min(1,(e.clientX - r.left - r.width/2)/r.width)), Math.max(-1,Math.min(1,(e.clientY - r.top - r.height/2)/r.height)));
+});
+document.querySelector('.cover').addEventListener('pointerleave', function(){ tiltScene(0,0); });
+
+/* similarity counter synced to the scanner (6s loop) */
+var sim = $('sim'), reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduce){ sim.textContent = '6%'; sim.classList.add('ok'); }
+else {
+  var t0 = performance.now();
+  (function tick(now){
+    var p = ((now - t0) % 6000) / 6000, v;
+    if (p < .15) v = 38; else if (p < .5) v = Math.round(38 - (p-.15)/.35*32); else if (p < .9) v = 6; else v = Math.round(6 + (p-.9)/.1*32);
+    sim.textContent = v + '%'; sim.classList.toggle('ok', v <= 10);
+    requestAnimationFrame(tick);
+  })(t0);
+}
+
+/* 3D tilt on cards */
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce){
+  document.querySelectorAll('.tilt').forEach(function(el){
+    el.addEventListener('pointermove', function(e){
+      var r = el.getBoundingClientRect(), x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+      el.style.transform = 'perspective(900px) rotateY('+(x*6)+'deg) rotateX('+(-y*6)+'deg) translateZ(4px)';
+    });
+    el.addEventListener('pointerleave', function(){ el.style.transform = ''; });
+  });
+}
+
+/* ---------- order form ---------- */
+var docs = [], guides = [];
+function fmtSize(b){ return b > 1048576 ? (b/1048576).toFixed(1)+' MB' : Math.max(1, Math.round(b/1024))+' KB'; }
+function renderList(listId, arr){
+  var list = $(listId); list.textContent = '';
+  arr.forEach(function(f){
+    var row = document.createElement('div');
+    var n = document.createElement('span'); n.textContent = f.name;
+    var s = document.createElement('em'); s.textContent = fmtSize(f.size);
+    row.append(n, s); list.append(row);
+  });
+  buildSummary();
+}
+function wireDrop(dropId, inputId, setter, listId){
+  var d = $(dropId);
+  $(inputId).addEventListener('change', function(e){ setter(Array.from(e.target.files)); });
+  ['dragenter','dragover'].forEach(function(t){ d.addEventListener(t, function(e){ e.preventDefault(); d.classList.add('over'); }); });
+  ['dragleave','drop'].forEach(function(t){ d.addEventListener(t, function(e){ e.preventDefault(); d.classList.remove('over'); }); });
+  d.addEventListener('drop', function(e){ setter(Array.from(e.dataTransfer.files)); });
+}
+wireDrop('drop', 'o-file', function(a){ docs = a; renderList('file-list', docs); });
+wireDrop('g-drop', 'w-guide', function(a){ guides = a; renderList('guide-list', guides); });
+
+function kind(){ return $('o-service').selectedOptions[0].dataset.kind; }
+function val(id){ return $(id).value.trim(); }
+function getFilters(){
+  var picked = Array.from(document.querySelectorAll('#filters input:checked')).map(function(c){ return c.value; });
+  if (val('o-filters')) picked.push(val('o-filters'));
+  return picked.join(', ');
+}
+function syncGroups(){
+  var k = kind();
+  $('g-report').hidden = k === 'writing';
+  $('g-writing').hidden = k !== 'writing';
+  $('target-wrap').hidden = k !== 'reduce';
+  $('file-req').hidden = k === 'writing';
+  var n = parseInt(val('o-words').replace(/[^0-9]/g,''), 10);
+  $('ai-warn').hidden = !(k !== 'writing' && n > 30000 && /Turnitin/.test($('o-service').value));
+}
+function buildSummary(){
+  syncGroups();
+  var k = kind(), L = [];
+  L.push('New order – The Plagiarism Girl');
+  L.push('Name: ' + (val('o-name') || '-'));
+  L.push('Email: ' + (val('o-email') || '-'));
+  L.push('WhatsApp: ' + (val('o-phone') || '-'));
+  L.push('Service: ' + $('o-service').value);
+  if (k === 'writing'){
+    var rep = document.querySelector('input[name="w-report"]:checked');
+    L.push('Subject: ' + (val('w-subject') || '-'));
+    L.push('Title / topic: ' + (val('w-title') || '-'));
+    L.push('Level: ' + $('w-level').value);
+    L.push('Word limit: ' + (val('w-words') || '-'));
+    L.push('Page limit: ' + (val('w-pages') || '-'));
+    L.push('Report needed: ' + (rep ? rep.value : '-'));
+    L.push('Citation style: ' + $('w-cite').value);
+    L.push('Data: ' + $('w-data').value);
+    L.push('Software / tools: ' + (val('w-tools') || '-'));
+    L.push('Requirements: ' + (val('w-req') || '-'));
+    L.push('Guidelines files: ' + (guides.length ? guides.map(function(f){return f.name;}).join(', ') : '-'));
+  } else {
+    L.push('Word count: ' + (val('o-words') || '-'));
+    L.push('Total pages: ' + (val('o-pages') || '-'));
+    if (k === 'reduce') L.push('Required limit: ' + (val('o-target') || '-'));
+    L.push('Filters: ' + (getFilters() || '-'));
+  }
+  L.push('Submission deadline: ' + (val('o-deadline') || '-'));
+  L.push('Files: ' + (docs.length ? docs.map(function(f){return f.name;}).join(', ') : '-'));
+  L.push('Notes: ' + (val('o-notes') || '-'));
+  var text = L.join('\n');
+  $('summary').textContent = text;
+  return text;
+}
+$('order-form').addEventListener('input', buildSummary);
+$('order-form').addEventListener('change', buildSummary);
+buildSummary();
+
+function status(msg, ok){ var s = $('order-status'); s.hidden = false; s.className = 'status ' + (ok ? 'ok' : 'err'); s.textContent = msg; }
+function copyText(text, okMsg){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ status(okMsg, true); }, function(){ status('Copy blocked here. Select the summary text and copy it.', false); });
+  } else { status('Select the summary text and copy it.', false); }
+}
+function validate(){
+  var k = kind();
+  if (!val('o-name')) return ['o-name', 'Please add your name.'];
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('o-email'))) return ['o-email', 'Please add a valid email. Your files are sent there.'];
+  if (k === 'writing'){
+    if (!val('w-subject')) return ['w-subject', 'Please add your subject.'];
+    if (!val('w-title')) return ['w-title', 'Please add the title or topic.'];
+    if (!val('w-req')) return ['w-req', 'Please describe your exact requirements.'];
+  } else if (!docs.length) return ['o-file', 'Please choose your document in step 3.'];
+  if (!val('o-deadline')) return ['o-deadline', 'Please add your submission deadline.'];
+  if (!$('o-ok').checked) return ['o-ok', 'Please confirm your details are correct.'];
+  return null;
+}
+function toB64(file){
+  return new Promise(function(res, rej){
+    var r = new FileReader();
+    r.onload = function(){ res(String(r.result).split(',')[1] || ''); };
+    r.onerror = function(){ rej(r.error); };
+    r.readAsDataURL(file);
+  });
+}
+function openWhatsApp(text){
+  if (!WHATSAPP_NUMBER){ copyText(text, 'Order details copied. Our WhatsApp number will be added here soon.'); return; }
+  var a = document.createElement('a');
+  a.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
+  a.target = '_blank'; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove();
+  status('WhatsApp is opening with your order details. Attach your files there and send. We\'ll confirm the price and payment in the chat.', true);
+}
+
+$('order-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var bad = validate();
+  if (bad){ status(bad[1], false); if (bad[0] !== 'o-file') $(bad[0]).focus(); return; }
+  var text = buildSummary();
+  if (!UPLOAD_URL){ openWhatsApp(text); return; }
+
+  var all = docs.map(function(f){ return {f:f, name:f.name}; })
+    .concat(guides.map(function(f){ return {f:f, name:'GUIDELINES – ' + f.name}; }));
+  var total = all.reduce(function(s, x){ return s + x.f.size; }, 0);
+  if (total > MAX_MB * 1048576){ status('Your files add up to more than ' + MAX_MB + ' MB. Please send large files on WhatsApp.', false); return; }
+
+  var btn = $('submit-btn'); btn.disabled = true; btn.textContent = 'Uploading…';
+  Promise.all(all.map(function(x){ return toB64(x.f).then(function(d){ return {name:x.name, type:x.f.type, data:d}; }); }))
+    .then(function(files){
+      return fetch(UPLOAD_URL, { method:'POST', body: JSON.stringify({
+        kind: kind(), name: val('o-name'), email: val('o-email'), phone: val('o-phone'),
+        service: $('o-service').value, deadline: val('o-deadline'), summary: text, files: files
+      })});
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      if (!res.ok) throw new Error(res.error || 'Upload failed.');
+      $('order-status').hidden = true;
+      $('success-id').textContent = res.orderId;
+      $('success').hidden = false;
+      $('success-wa').href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Hi, I just placed order ' + res.orderId + ' (' + $('o-service').value + '). Please confirm the price and share payment details.');
+      $('t-id').value = res.orderId; $('t-email').value = val('o-email');
+    })
+    .catch(function(err){ status((err && err.message ? err.message + ' ' : '') + 'Please try again, or use "Send on WhatsApp instead".', false); })
+    .then(function(){ btn.disabled = false; btn.textContent = 'Submit order'; });
+});
+$('wa-btn').addEventListener('click', function(){ openWhatsApp(buildSummary()); });
+
+/* ---------- tracking ---------- */
+$('track-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var out = $('track-out'); out.hidden = false; out.textContent = '';
+  function line(t, cls){ var p = document.createElement('p'); p.textContent = t; if (cls) p.className = 'status ' + cls; out.append(p); }
+  if (!val('t-id') || !val('t-email')){ line('Enter both your Order ID and email.', 'err'); return; }
+  if (!UPLOAD_URL){ line('Order tracking opens soon. Message us on WhatsApp for an update.', 'err'); return; }
+  line('Checking…');
+  fetch(UPLOAD_URL, { method:'POST', body: JSON.stringify({ action:'track', orderId: val('t-id'), email: val('t-email') }) })
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      out.textContent = '';
+      if (!res.ok){ line(res.error || 'No order found.', 'err'); return; }
+      line('Order ' + res.orderId + ': ' + res.status, 'ok');
+      (res.files || []).forEach(function(f){
+        if (!/^https:\/\//.test(f.url)) return;
+        var a = document.createElement('a'); a.href = f.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Download ' + f.name;
+        out.append(a);
+      });
+    })
+    .catch(function(){ out.textContent = ''; line('Could not check right now. Please try again in a minute.', 'err'); });
+});
+</script>
+
+</body>
+</html>
+
